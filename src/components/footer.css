@@ -2,26 +2,26 @@
 footer.rodape{
     background-color: var(--roxo-primario);
     color: #fff;
-    margin-top: 6rem;
-    padding: var(--space-7) 0 var(--space-5);
+    margin-top: var(--space-8);
+    padding: var(--space-6) 0 var(--space-4);
 }
 
 .rodapeTopo,
 .rodapeBase{
-    width: min(100% - 2 * var(--space-5), 1100px);
+    width: min(100% - 2 * var(--gutter), var(--container));
     margin-inline: auto;
 }
 
 .rodapeTopo{
     display: grid;
-    grid-template-columns: 1.4fr 1fr 1.6fr;
-    gap: var(--space-6);
+    grid-template-columns: 1.3fr 0.8fr 1.5fr;
+    gap: var(--space-5) var(--space-7);
     align-items: start;
 }
 
 .rodapeTopo h4{
     color: #fff;
-    margin: 0 0 var(--space-3);
+    margin: 0 0 var(--space-2);
     font-size: var(--fs-small);
     text-transform: uppercase;
     letter-spacing: 0.06em;
@@ -51,20 +51,20 @@ footer.rodape{
 .backgroundI4{
     box-sizing: border-box;
     background-color: var(--background);
-    height: 3rem;
+    height: 2.5rem;
     width: auto;
     max-width: 100%;
-    padding: 0.5rem 1.25rem;
+    padding: 0.4rem 1rem;
     object-fit: contain;
     border-radius: 45px;
-    margin-bottom: var(--space-3);
+    margin-bottom: var(--space-2);
 }
 
 .paragraphFooter{
     color: #fff;
     font-family: var(--font-body);
     font-size: var(--fs-small);
-    margin: 0 0 var(--space-4);
+    margin: 0 0 var(--space-3);
 }
 
 /* Redes sociais: mesmo tamanho para todos */
@@ -76,8 +76,8 @@ footer.rodape{
 .rodapeTopo .redes a{
     display: inline-grid;
     place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
+    width: 2.25rem;
+    height: 2.25rem;
     border-radius: 50%;
     border: 1.5px solid rgba(255, 255, 255, 0.45);
 }
@@ -101,33 +101,43 @@ footer.rodape{
     flex-shrink: 0;
 }
 
-/* Base */
+/* Base: copyright à esquerda; os três links à direita, todos no mesmo estilo */
 .rodapeBase{
-    margin-top: var(--space-6);
-    padding-top: var(--space-4);
+    margin-top: var(--space-5);
+    padding-top: var(--space-3);
     border-top: 1px solid rgba(255, 255, 255, 0.2);
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: var(--space-3);
+    gap: var(--space-2) var(--space-5);
 }
 
-.rodapeBase .paragraphFooter{
+.rodapeBase .paragraphFooter,
+.rodapeLinks > *{
     margin: 0;
+    color: #fff;
+    font-family: var(--font-body);
+    font-size: var(--fs-small);
+    font-weight: 400;
+    line-height: 1.4;
     opacity: 0.85;
 }
 
 .rodapeLinks{
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-4);
+    align-items: center;
+    gap: var(--space-2) var(--space-5);
 }
 
-.rodapeLinks a{
-    color: #fff;
-    font-size: var(--fs-small);
-    opacity: 0.85;
+.rodapeLinks > *{
+    text-decoration: none;
+}
+
+.rodapeLinks a:hover{
+    opacity: 1;
+    text-decoration: underline;
 }
 
 @media (max-width: 860px){
@@ -149,3 +159,5 @@ footer.rodape{
         align-items: flex-start;
     }
 }
+
+.rodapeLinks .linkDesativado{ opacity: 0.45; }

@@ -1,4 +1,4 @@
-/* Título de seção (h2) com marcador lateral */
+/* Título de seção (h2)  */
 .title{
     font-family: var(--font-title);
     font-size: var(--fs-h2);
@@ -6,8 +6,6 @@
     line-height: 1.08;
     letter-spacing: -0.005em;
     color: var(--roxo-primario);
-    border-left: 4px solid var(--roxo-secundario);
-    padding-left: var(--space-4);
     margin: 0 0 var(--space-6);
 }
 

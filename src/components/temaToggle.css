@@ -15,7 +15,7 @@
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
     color: #fff;
-    font-family: 'Lato', system-ui, sans-serif;
+    font-family: 'Montserrat', 'Lato', system-ui, sans-serif;
     font-size: 0.8rem;
     font-weight: 700;
     cursor: pointer;
@@ -61,11 +61,15 @@
 }
 
 @media (max-width: 640px){
+    /* no celular os botões de teste ficam pequenos e encostados no canto,
+       para não cobrir o conteúdo */
     .temaToggle{
-        left: var(--space-3);
-        bottom: var(--space-3);
-        height: 2.25rem;
-        font-size: 0.72rem;
+        left: var(--space-2);
+        bottom: var(--space-2);
+        height: 1.75rem;
+        padding: 0 var(--space-3) 0 var(--space-2);
+        font-size: 0.62rem;
+        opacity: 0.9;
     }
 }
 
@@ -77,6 +81,7 @@
 
 @media (max-width: 640px){
     .aberturaToggle{
-        bottom: calc(var(--space-3) + 2.25rem + var(--space-2));
+        bottom: calc(var(--space-2) + 1.75rem + var(--space-1));
+        padding-inline: var(--space-3);
     }
 }

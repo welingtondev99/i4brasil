@@ -20,7 +20,7 @@ const NationalPresence = () => {
     <>
       <section className="section secaoParceiros">
         <div className="container">
-          <TitleSection title="Quem confia na i4 Brasil" />
+          <TitleSection title={<>Quem confia na <span className="marca">i4 Brasil</span></>} />
           <PartnersCarousel marcas={marcas} />
         </div>
       </section>

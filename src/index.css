@@ -32,8 +32,8 @@
   --roxo-transparente: rgba(66, 39, 116, 0.48);
 
   /* Família */
-  --font-title: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
-  --font-body: 'Lato', system-ui, sans-serif;
+  --font-title: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-body: 'Public Sans', system-ui, sans-serif;
 
   /* Escala tipográfica (fluida) */
   --fs-display: clamp(2.5rem, 1.25rem + 4vw, 4.75rem); /* h1 do hero */
@@ -143,19 +143,39 @@ img{
    secundárias. Desligado, vale o tema padrão acima.
    ===================================================== */
 :root[data-tema="cliente"]{
-  --font-title: 'Bebas Neue', 'Arial Narrow', sans-serif;
-  --font-body: 'Lato', system-ui, sans-serif;
+  --font-title: 'Montserrat', system-ui, sans-serif;
+  --font-body: 'Montserrat', system-ui, sans-serif;
   --roxo-primario: #422774;
   --roxo-secundario: #069790;  /* verde-água entra como destaque */
   --roxo-claro: #594195;
   --sub-titulos: var(--roxo-primario);
-  /* Bebas Neue só tem um peso: sem negrito falso */
-  font-synthesis-weight: none;
 }
 
-:root[data-tema="cliente"] :is(h1, h2, h3){
-  font-weight: 400;
-  letter-spacing: 0.01em;
+/* Montserrat sempre em maiúscula nos títulos, menus e botões.
+   O nome da marca (.marca) fica "i4 Brasil", com o "i" minúsculo. */
+:root[data-tema="cliente"] :is(h1, h2, h3, h4, .btn){
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* Montserrat em caixa alta é mais larga que a fonte padrão: títulos um pouco menores */
+:root[data-tema="cliente"]{
+  --fs-display: clamp(1.7rem, 0.9rem + 3vw, 3.4rem);
+  --fs-h2: clamp(1.5rem, 1.05rem + 1.8vw, 2.5rem);
+}
+
+:root[data-tema="cliente"] .painel h1{
+  font-size: min(clamp(1.7rem, 0.9rem + 3vw, 3.6rem), 9svh);
+  overflow-wrap: break-word;
+}
+
+:root[data-tema="cliente"] .painel h2{
+  font-size: min(clamp(1.5rem, 0.8rem + 2.6vw, 3rem), 9svh);
+  overflow-wrap: break-word;
+}
+
+:root[data-tema="cliente"] .marca{
+  text-transform: none;
 }
 
 /* Hierarquia: h1 hero · h2 seção · h3 subtítulo · h4 card */
@@ -220,4 +240,15 @@ hr{
 
 span{
   font-family: inherit;
+}
+
+/* Padrão do site (sem o tema da cliente): títulos em serifa, texto em sans.
+   A serifa pede peso e entrelinha um pouco mais leves que a fonte condensada de antes. */
+:root:not([data-tema="cliente"]) :is(h1, h2, h3, h4){
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+:root:not([data-tema="cliente"]) h1{
+  line-height: 1.08;
 }

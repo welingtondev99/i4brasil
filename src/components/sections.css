@@ -48,7 +48,7 @@ main + footer.rodape{
 .videoInstitucional video{
     display: block;
     width: 100%;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 2 / 1; /* proporção do vídeo da cliente (1344x672) */
     background: var(--preto);
     border-radius: var(--radius-card);
 }

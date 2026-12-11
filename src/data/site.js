@@ -7,8 +7,8 @@ export const site = {
 
   // Vídeo institucional (aparece logo após "Quem somos").
   // Coloque o arquivo em public/video/ e informe o caminho. Vazio = não mostra.
-  videoInstitucional: '', // ex.: 'video/institucional.mp4' (já respeita a base /i4brasil/)
-  videoPoster: '',        // ex.: 'video/institucional.jpg'
+  videoInstitucional: 'video/institucional.mp4', // já respeita a base /i4brasil/
+  videoPoster: 'video/institucional.jpg',
 }
 
 // Faixa de números logo após a abertura. Projetos e estados vêm do mapa

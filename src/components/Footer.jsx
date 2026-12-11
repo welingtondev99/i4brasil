@@ -66,7 +66,7 @@ const Footer = () => {
       </div>
 
       <div className="rodapeBase">
-        <span className="paragraphFooter">© 2026 i4 BRASIL. Todos os direitos reservados.</span>
+        <span className="paragraphFooter">© 2026 i4 Brasil. Todos os direitos reservados.</span>
         <div className="rodapeLinks">
           <LinkRota to={"/termos-de-uso"}>Termos de condição</LinkRota>
           <LinkRota to={"/politica-de-privacidade"}>Política de privacidade</LinkRota>

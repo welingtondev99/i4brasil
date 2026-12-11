@@ -4,9 +4,10 @@ import './linkRota.css'
 // Só estas rotas estão liberadas por enquanto. As demais aparecem desativadas
 // (mesmo visual, sem clique) até as páginas ficarem prontas.
 // Para liberar uma página, adicione o caminho aqui.
-const ROTAS_ATIVAS = ['/', '/contato']
+const ROTAS_ATIVAS = ['/', '/contato', '/equipe']
 
-const rotaAtiva = (to) => ROTAS_ATIVAS.includes(to)
+// Ignora a âncora (#diretoria) ao conferir se a rota está liberada
+const rotaAtiva = (to) => ROTAS_ATIVAS.includes(String(to).split('#')[0])
 
 const LinkRota = ({ to, className = '', children, ...resto }) => {
   if (rotaAtiva(to)) {

@@ -62,7 +62,6 @@
     padding: var(--space-5);
     border-radius: var(--radius-card);
     background-color: var(--background);
-    border-left: 4px solid var(--roxo-secundario);
     animation: mapaDetalheEntra .15s ease;
 }
 

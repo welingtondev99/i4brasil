@@ -12,17 +12,20 @@ import { publico } from '../utils/publico'
 
 // Guias do site atual da i4 (i4brasil.org). A logo já leva para o início.
 // Com `href`, o link rola até a seção da home (ou leva à home já na seção, vindo de outra página).
-// Sem `href`, é um botão provisório: aparece, mas ainda não leva a lugar nenhum.
+// Com `to`, leva a outra página do site. Sem `href` nem `to`, é um botão provisório
+// que aparece, mas ainda não leva a lugar nenhum.
 const LINKS = [
   { id: 'quem-somos', href: publico('#quem-somos'), texto: 'QUEM SOMOS' },
-  { id: 'corpo-tecnico', texto: 'CORPO TÉCNICO' },
-  { id: 'diretoria-executiva', texto: 'DIRETORIA EXECUTIVA' },
+  // A diretoria é a primeira seção da página de equipe: o link leva ao topo da página
+  // (com o título e a abertura), e não direto ao meio dela.
+  { id: 'diretoria-executiva', to: '/equipe', texto: 'DIRETORIA EXECUTIVA' },
+  { id: 'corpo-tecnico', to: '/equipe#corpo-tecnico', texto: 'CORPO TÉCNICO' },
   { id: 'presenca', href: publico('#presenca'), texto: 'ALCANCE NACIONAL' },
   { id: 'solucoes', texto: 'SOLUÇÕES' },
 ]
 
 const Header = () => {
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
   const naHome = pathname === '/'
   const [aberto, setAberto] = useState(false)
   const [ativo, setAtivo] = useState('')
@@ -58,8 +61,27 @@ const Header = () => {
     return () => window.removeEventListener('keydown', aoTeclar)
   }, [aberto])
 
+  // Link de página interna está "ativo" quando caminho e âncora batem.
+  // Na página de equipe, sem âncora (ou #diretoria) vale como Diretoria executiva.
+  const estaAqui = (to) => {
+    const [caminho, ancora = ''] = to.split('#')
+    if (pathname !== caminho) return false
+    const atual = hash.replace('#', '')
+    return ancora === '' ? atual === '' || atual === 'diretoria' : atual === ancora
+  }
+
   const itens = LINKS.map((l) =>
-    l.href ? (
+    l.to ? (
+      // página interna do site (navegação sem recarregar)
+      <Link
+        key={l.id}
+        to={l.to}
+        aria-current={estaAqui(l.to) ? 'true' : undefined}
+        onClick={() => setAberto(false)}
+      >
+        {l.texto}
+      </Link>
+    ) : l.href ? (
       <a
         key={l.id}
         href={l.href}
